@@ -6,7 +6,7 @@
 
 // Подключи заголовки тиммейтов и сними комментарии с new Banana/Monkey/Jaguar,
 // когда Ростик и Соня зальют свои классы в ветку:
-// #include "Banana.h"
+#include "Banana.h"
 // #include "Monkey.h"
 // #include "Jaguar.h"
 
@@ -104,7 +104,7 @@ void Ecosystem::spawnBananaRandomly() {
         (void)spawnX;
         (void)spawnY;
         // Раскомментировать после добавления класса Banana:
-        // entities.push_back(new Banana(spawnX, spawnY));
+        entities.push_back(new Banana(spawnX, spawnY));
     }
 }
 
