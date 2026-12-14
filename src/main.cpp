@@ -2,11 +2,18 @@
 #include <cstdlib>
 #include <ctime>
 #include <thread>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 #include <chrono>
 #include <string>
 #include "Ecosystem.h"
 
 int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
     Ecosystem eco;
