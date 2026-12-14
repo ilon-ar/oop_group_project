@@ -4,20 +4,11 @@
 #include <cmath>
 #include <algorithm>
 
-#if __has_include("Banana.h")
-#include "Banana.h"
-#define HAS_BANANA 1
-#endif
-
-#if __has_include("Monkey.h")
-#include "Monkey.h"
-#define HAS_MONKEY 1
-#endif
-
-#if __has_include("Jaguar.h")
-#include "Jaguar.h"
-#define HAS_JAGUAR 1
-#endif
+// Подключи заголовки тиммейтов и сними комментарии с new Banana/Monkey/Jaguar,
+// когда Ростик и Соня зальют свои классы в ветку:
+// #include "Banana.h"
+// #include "Monkey.h"
+// #include "Jaguar.h"
 
 Ecosystem::Ecosystem() : cycleCount(0) {}
 
@@ -65,7 +56,22 @@ std::vector<Entity*> Ecosystem::getEntitiesInRadius(int centerX, int centerY, in
         int dx = std::abs(e->getX() - centerX);
         int dy = std::abs(e->getY() - centerY);
 
-        if ((dx != 0 || dy != 0) && std::max(dx, dy) getIsAlive()) {
+        if ((dx != 0 || dy != 0) && !(std::max(dx, dy) > radius)) {
+            result.push_back(e);
+        }
+    }
+    return result;
+}
+
+void Ecosystem::addEntity(Entity* entity) {
+    if (entity != nullptr) {
+        pendingEntities.push_back(entity);
+    }
+}
+
+void Ecosystem::cleanupDeadEntities() {
+    for (auto it = entities.begin(); it != entities.end(); ) {
+        if (!(*it)->getIsAlive()) {
             delete *it;
             it = entities.erase(it);
         } else {
@@ -95,11 +101,10 @@ void Ecosystem::spawnBananaRandomly() {
         int idx = std::rand() % emptyCells.size();
         int spawnX = emptyCells[idx].first;
         int spawnY = emptyCells[idx].second;
-        (void)spawnX; (void)spawnY; 
-
-#ifdef HAS_BANANA
-        entities.push_back(new Banana(spawnX, spawnY));
-#endif
+        (void)spawnX;
+        (void)spawnY;
+        // Раскомментировать после добавления класса Banana:
+        // entities.push_back(new Banana(spawnX, spawnY));
     }
 }
 
@@ -107,7 +112,7 @@ void Ecosystem::maintainJaguarPopulation() {
     int currentJaguars = countByType("Jaguar");
     const int MAX_JAGUARS = 2;
 
-    if (currentJaguars >= MAX_JAGUARS) return;
+    if (!(currentJaguars < MAX_JAGUARS)) return;
 
     std::vector<std::pair<int, int>> borderCells;
     for (int y = 0; y < HEIGHT; ++y) {
@@ -124,11 +129,11 @@ void Ecosystem::maintainJaguarPopulation() {
         int spawnX = borderCells[idx].first;
         int spawnY = borderCells[idx].second;
         borderCells.erase(borderCells.begin() + idx);
-        (void)spawnX; (void)spawnY;
+        (void)spawnX;
+        (void)spawnY;
 
-#ifdef HAS_JAGUAR
-        entities.push_back(new Jaguar(spawnX, spawnY));
-#endif
+        // Раскомментировать после добавления класса Jaguar:
+        // entities.push_back(new Jaguar(spawnX, spawnY));
         currentJaguars++;
     }
 }
@@ -143,10 +148,9 @@ void Ecosystem::initWorld(int initialBananas, int initialMonkeys, int initialJag
         int x = std::rand() % WIDTH;
         int y = std::rand() % HEIGHT;
         if (isCellEmpty(x, y)) {
-            (void)x; (void)y;
-#ifdef HAS_JAGUAR
-            entities.push_back(new Jaguar(x, y));
-#endif
+            (void)x;
+            (void)y;
+            // entities.push_back(new Jaguar(x, y));
         }
     }
 
@@ -156,9 +160,9 @@ void Ecosystem::initWorld(int initialBananas, int initialMonkeys, int initialJag
         int x = std::rand() % WIDTH;
         int y = std::rand() % HEIGHT;
         if (isCellEmpty(x, y)) {
-#ifdef HAS_MONKEY
-            entities.push_back(new Monkey(x, y));
-#endif
+            (void)x;
+            (void)y;
+            // entities.push_back(new Monkey(x, y));
             spawnedMonkeys++;
         }
         attempts++;
