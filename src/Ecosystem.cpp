@@ -7,7 +7,7 @@
 // Подключи заголовки тиммейтов и сними комментарии с new Banana/Monkey/Jaguar,
 // когда Ростик и Соня зальют свои классы в ветку:
 #include "Banana.h"
-// #include "Monkey.h"
+#include "Monkey.h"
 // #include "Jaguar.h"
 
 Ecosystem::Ecosystem() : cycleCount(0) {}
@@ -162,7 +162,7 @@ void Ecosystem::initWorld(int initialBananas, int initialMonkeys, int initialJag
         if (isCellEmpty(x, y)) {
             (void)x;
             (void)y;
-            // entities.push_back(new Monkey(x, y));
+            entities.push_back(new Monkey(x, y));
             spawnedMonkeys++;
         }
         attempts++;
