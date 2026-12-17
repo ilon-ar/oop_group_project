@@ -26,14 +26,11 @@ bool Jaguar::hunt(Ecosystem& eco) {
     std::vector<Entity*> monkeys = eco.getEntitiesInRadius(x, y, HUNT_RADIUS, "Monkey");
     if (monkeys.empty()) return false;
 
-    std::vector<std::pair<int, int>> cells;
-    for (Entity* monkey : monkeys) {
-        cells.push_back({ monkey->getX(), monkey->getY() });
-    }
-    const std::pair<int, int> cell = randomCell(cells);
+    Entity* target = monkeys[std::rand() % monkeys.size()];
+    if (target == nullptr) return false;
 
-    eco.getEntityAt(cell.first, cell.second)->kill();
-    setPosition(cell.first, cell.second);
+    target->kill();
+    setPosition(target->getX(), target->getY());
     feed();
     return true;
 }
